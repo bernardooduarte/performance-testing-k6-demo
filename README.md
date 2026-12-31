@@ -27,7 +27,8 @@ A aplicação consiste em uma API simples que gerencia itens em um banco de dado
 Certifique-se de ter o Docker instalado e execute:
 
 ```bash
-docker-compose up --build
+cp .env.example .env   # defina a senha do banco
+docker compose up --build
 ```
 
 A API estará disponível em `http://localhost:3000`.

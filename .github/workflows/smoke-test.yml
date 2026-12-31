@@ -9,7 +9,7 @@ jobs:
         image: postgres:15
         env:
           POSTGRES_USER: user_perf
-          POSTGRES_PASSWORD: password_perf
+          POSTGRES_HOST_AUTH_METHOD: trust  # banco descartavel do CI
           POSTGRES_DB: performance_db
         ports:
           - 5432:5432
@@ -28,7 +28,7 @@ jobs:
         run: |
           cd api
           npm install
-          DB_HOST=localhost DB_USER=user_perf DB_PASS=password_perf DB_NAME=performance_db DB_PORT=5432 node index.js &
+          DB_HOST=localhost DB_USER=user_perf DB_NAME=performance_db DB_PORT=5432 node index.js &
           sleep 10
       - name: Run k6 smoke test
         uses: grafana/k6-action@v0.3.0
